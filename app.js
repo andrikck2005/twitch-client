@@ -42,9 +42,15 @@
 
   function updateAuthUI() {
     const linked = Boolean(auth?.accessToken && auth?.login);
-    authLabel.textContent = linked ? `Connected as @${auth.login}` : "Twitch account not linked";
-    authDescription.textContent = linked ? "Your Twitch account is ready to read chat." : "Authorize once to start reading chat.";
-    authButton.textContent = linked ? "Reconnect account ↗" : "Connect Twitch ↗";
+    const configured = Boolean(CONFIG.clientId && CONFIG.clientId !== "YOUR_TWITCH_CLIENT_ID");
+    authLabel.textContent = linked ? `Connected as @${auth.login}` : "Twitch account not connected";
+    authDescription.textContent = linked
+      ? "Account connected. You can now enter a channel below."
+      : configured
+        ? "Sign in to Twitch, then enter the channel name in step 2."
+        : "The site owner must add the Twitch Client ID before sign-in can work.";
+    authButton.textContent = linked ? "Switch Twitch account ↗" : "Sign in with Twitch ↗";
+    connectButton.disabled = !linked;
   }
 
   function setStatus(state, label) {
@@ -303,7 +309,7 @@
     currentSocket.addEventListener("close", () => {
       if (socket !== currentSocket) return;
       socket = null;
-      connectButton.disabled = false;
+      connectButton.disabled = !auth?.accessToken;
       disconnectButton.disabled = true;
       if (!intentionalClose) {
         setStatus("disconnected", "DISCONNECTED");
@@ -322,7 +328,7 @@
       if (current.readyState === WebSocket.OPEN) current.close(1000, "User disconnected");
       else if (current.readyState === WebSocket.CONNECTING) current.close();
     }
-    connectButton.disabled = false;
+    connectButton.disabled = !auth?.accessToken;
     disconnectButton.disabled = true;
     setStatus("disconnected", "NOT CONNECTED");
     if (!silent) channelCaption.textContent = "WAITING FOR CHANNEL";
