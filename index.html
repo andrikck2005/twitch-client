@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="A minimal real-time Twitch chat monitor.">
+  <title>Chatline — Twitch Chat Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Chatline home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>chatline<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-indicator"><i></i> LIVE CHAT MONITOR</span>
+        <a class="github-link" href="https://github.com/andrikck2005/twitch-client" target="_blank" rel="noreferrer">SOURCE <span>↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> TWITCH / REAL-TIME</div>
+        <h1>Stay close<br>to the <span>conversation.</span></h1>
+        <p class="intro-copy">A focused window into any Twitch chat.<br>No stream. No noise. Just the messages.</p>
+      </section>
+
+      <section class="monitor" aria-label="Twitch chat monitor">
+        <div class="monitor-head">
+          <div class="monitor-title">
+            <div class="monitor-icon">✳</div>
+            <div>
+              <div class="panel-kicker">CHAT MONITOR</div>
+              <div class="panel-name">Live feed</div>
+            </div>
+          </div>
+          <div class="connection-state" id="connection-state"><span class="state-dot"></span><span id="connection-label">NOT CONNECTED</span></div>
+        </div>
+
+        <div class="controls">
+          <label class="channel-field">
+            <span class="field-label">CHANNEL</span>
+            <span class="input-wrap"><span class="at-sign">@</span><input id="channel-input" type="text" placeholder="enter channel name" autocomplete="off" spellcheck="false" maxlength="25"></span>
+          </label>
+          <button class="connect-button" id="connect-button" type="button">Connect <span>↗</span></button>
+          <button class="disconnect-button" id="disconnect-button" type="button" disabled>Disconnect</button>
+        </div>
+
+        <div class="feed-toolbar">
+          <div class="feed-label"><span class="feed-pulse"></span> MESSAGE STREAM</div>
+          <div class="feed-meta"><span id="message-count">0</span> / 50 <span class="meta-divider">·</span> NEWEST AT BOTTOM</div>
+        </div>
+        <div class="message-list" id="message-list" aria-live="polite" aria-relevant="additions">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-symbol">⌁</div>
+            <p>Nothing here yet.</p>
+            <span>Connect to a channel to see the conversation.</span>
+          </div>
+        </div>
+        <div class="monitor-foot">
+          <span id="channel-caption">WAITING FOR CHANNEL</span>
+          <span><span class="foot-dot"></span> LAST 50 MESSAGES STORED LOCALLY</span>
+        </div>
+      </section>
+
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+      <section class="bottom-row">
+        <div class="auth-card">
+          <div class="auth-copy">
+            <span class="panel-kicker">YOUR CONNECTION</span>
+            <strong id="auth-label">Twitch account not linked</strong>
+            <span id="auth-description">Authorize once to start reading chat.</span>
+          </div>
+          <button class="auth-button" id="auth-button" type="button">Connect Twitch <span>↗</span></button>
+        </div>
+        <div class="privacy-note"><span class="privacy-icon">◈</span><span>Messages stay in this tab.<br>Nothing is sent to a server.</span></div>
+      </section>
+    </main>
+
+    <footer><span>CHATLINE <span class="footer-muted">/ A SMALL WINDOW INTO TWITCH</span></span><span>BUILT FOR THE CONVERSATION <span class="footer-muted">© 2026</span></span></footer>
+  </div>
+</body>
+</html>
