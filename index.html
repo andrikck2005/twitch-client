@@ -33,6 +33,15 @@
         <p class="intro-copy">A focused window into any Twitch chat.<br>No stream. No noise. Just the messages.</p>
       </section>
 
+      <section class="auth-card" aria-label="Twitch account authorization">
+        <div class="auth-step">STEP 1 / ACCOUNT</div>
+        <div class="auth-copy">
+          <strong id="auth-label">Twitch account not linked</strong>
+          <span id="auth-description">Sign in with Twitch before connecting to a channel.</span>
+        </div>
+        <button class="auth-button" id="auth-button" type="button">Sign in with Twitch <span>↗</span></button>
+      </section>
+
       <section class="monitor" aria-label="Twitch chat monitor">
         <div class="monitor-head">
           <div class="monitor-title">
@@ -47,10 +56,10 @@
 
         <div class="controls">
           <label class="channel-field">
-            <span class="field-label">CHANNEL</span>
-            <span class="input-wrap"><span class="at-sign">@</span><input id="channel-input" type="text" placeholder="enter channel name" autocomplete="off" spellcheck="false" maxlength="25"></span>
+            <span class="field-label">STEP 2 / CHANNEL</span>
+            <span class="input-wrap"><span class="at-sign">@</span><input id="channel-input" type="text" placeholder="sign in first, then enter a channel" autocomplete="off" spellcheck="false" maxlength="25"></span>
           </label>
-          <button class="connect-button" id="connect-button" type="button">Connect <span>↗</span></button>
+          <button class="connect-button" id="connect-button" type="button" disabled>Connect <span>↗</span></button>
           <button class="disconnect-button" id="disconnect-button" type="button" disabled>Disconnect</button>
         </div>
 
@@ -73,17 +82,7 @@
 
       <div class="notice" id="notice" role="status" aria-live="polite"></div>
 
-      <section class="bottom-row">
-        <div class="auth-card">
-          <div class="auth-copy">
-            <span class="panel-kicker">YOUR CONNECTION</span>
-            <strong id="auth-label">Twitch account not linked</strong>
-            <span id="auth-description">Authorize once to start reading chat.</span>
-          </div>
-          <button class="auth-button" id="auth-button" type="button">Connect Twitch <span>↗</span></button>
-        </div>
-        <div class="privacy-note"><span class="privacy-icon">◈</span><span>Messages stay in this tab.<br>Nothing is sent to a server.</span></div>
-      </section>
+<div class="bottom-row"><div class="privacy-note"><span class="privacy-icon">◈</span><span>Messages stay in this tab.<br>Nothing is sent to a server.</span></div></div>
     </main>
 
     <footer><span>CHATLINE <span class="footer-muted">/ A SMALL WINDOW INTO TWITCH</span></span><span>BUILT FOR THE CONVERSATION <span class="footer-muted">© 2026</span></span></footer>
