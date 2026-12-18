@@ -188,7 +188,7 @@
   }
 
   function parsePrivmsg(line) {
-    const match = line.match(/^(?:@([^ ]+) )?:([^! ]+)!\1?[^ ]* PRIVMSG #[^ ]+ :(.*)$/);
+    const match = line.match(/^(?:@([^ ]+) )?:([^! ]+)!([^ ]+) PRIVMSG #[^ ]+ :(.*)$/);
     if (!match) return null;
     const tags = match[1] ? parseTags(match[1]) : {};
     const login = match[2];
@@ -197,7 +197,7 @@
     return {
       login,
       displayName,
-      text: match[3],
+      text: match[4],
       color: tags.color || "#b8a2ff",
       time: Number.isFinite(timestamp) ? new Date(timestamp) : new Date()
     };
