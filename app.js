@@ -258,20 +258,23 @@
     connectButton.disabled = true;
     channelCaption.textContent = `CONNECTING TO #${channel.toUpperCase()}`;
     socket = new WebSocket(IRC_URL);
+    const currentSocket = socket;
 
-    socket.addEventListener("open", () => {
-      socket.send("CAP REQ :twitch.tv/tags twitch.tv/commands");
-      socket.send(`PASS oauth:${token}`);
-      socket.send(`NICK ${auth.login}`);
-      socket.send(`JOIN #${channel}`);
+    currentSocket.addEventListener("open", () => {
+      if (socket !== currentSocket) return;
+      currentSocket.send("CAP REQ :twitch.tv/tags twitch.tv/commands");
+      currentSocket.send(`PASS oauth:${token}`);
+      currentSocket.send(`NICK ${auth.login}`);
+      currentSocket.send(`JOIN #${channel}`);
     });
 
-    socket.addEventListener("message", (event) => {
+    currentSocket.addEventListener("message", (event) => {
+      if (socket !== currentSocket) return;
       const lines = String(event.data).split("\r\n");
       lines.forEach((line) => {
         if (!line) return;
         if (line.startsWith("PING ")) {
-          socket?.readyState === WebSocket.OPEN && socket.send(line.replace("PING", "PONG"));
+          currentSocket.readyState === WebSocket.OPEN && currentSocket.send(line.replace("PING", "PONG"));
           return;
         }
         if (line.includes(" 001 ")) {
@@ -294,8 +297,11 @@
       });
     });
 
-    socket.addEventListener("error", () => showNotice("Connection error. Check your network and try again."));
-    socket.addEventListener("close", () => {
+    currentSocket.addEventListener("error", () => {
+      if (socket === currentSocket) showNotice("Connection error. Check your network and try again.");
+    });
+    currentSocket.addEventListener("close", () => {
+      if (socket !== currentSocket) return;
       socket = null;
       connectButton.disabled = false;
       disconnectButton.disabled = true;
