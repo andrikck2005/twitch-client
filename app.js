@@ -51,6 +51,7 @@
         : "The site owner must add the Twitch Client ID before sign-in can work.";
     authButton.textContent = linked ? "Switch Twitch account ↗" : "Sign in with Twitch ↗";
     connectButton.disabled = !linked;
+    channelInput.placeholder = linked ? "enter Twitch channel name" : "sign in first, then enter a channel";
   }
 
   function setStatus(state, label) {
